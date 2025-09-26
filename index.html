@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keziah ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Comic Sans MS", cursive, sans-serif;
+      background: linear-gradient(135deg, #ffb6c1, #ffe4e1);
+      color: #4a2c2a;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    header {
+      padding: 40px 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      color: #ff3366;
+      text-shadow: 1px 1px 2px white;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 1.2rem;
+      color: #ff6699;
+    }
+
+    section {
+      background: rgba(255,255,255,0.85);
+      margin: 20px auto;
+      padding: 20px;
+      border-radius: 15px;
+      max-width: 600px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      position: relative;
+      z-index: 2;
+    }
+
+    h2 {
+      font-size: 1.8rem;
+      color: #e75480;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 1rem;
+      margin-bottom: 15px;
+    }
+
+    .love-notes .note {
+      background: #fff5f8;
+      margin: 10px 0;
+      padding: 10px;
+      border-radius: 10px;
+      border-left: 5px solid #ff3366;
+      font-size: 1rem;
+    }
+
+    .photo-gallery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .photo-frame {
+      width: 120px;
+      height: 120px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffc0cb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      color: white;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    }
+
+    .interactive-heart {
+      margin: 20px 0;
+    }
+
+    #heart-btn {
+      font-size: 3rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      animation: bounce 1.5s infinite;
+    }
+
+    #click-counter {
+      margin-top: 10px;
+      font-size: 1rem;
+      color: #ff3366;
+    }
+
+    footer {
+      padding: 20px;
+      font-size: 0.9rem;
+      color: #8b3a3a;
+      position: relative;
+      z-index: 2;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    /* Falling hearts animation */
+    .falling {
+      position: fixed;
+      top: -50px;
+      font-size: 1.5rem;
+      pointer-events: none;
+      animation: fall linear forwards;
+      z-index: 1;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 500px) {
+      h1 { font-size: 2rem; }
+      .photo-frame { width: 100px; height: 100px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Hey Keziah 💖</h1>
+    <p class="subtitle">This is my super cheesy love page just for you 😍</p>
+  </header>
+
+  <section>
+    <h2>Why You’re Amazing 🌸</h2>
+    <div class="love-notes">
+      <div class="note">Your smile = instant happiness 🌞</div>
+      <div class="note">The way you laugh (seriously, I replay it in my head 😂)</div>
+      <div class="note">How you make normal days feel like little adventures 🌈</div>
+      <div class="note">And the fact that you’re just YOU 💕</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Future Memes—I Mean Memories 📸</h2>
+    <p>These are placeholders until we make more actual ones together…</p>
+    <div class="photo-gallery">
+      <div class="photo-frame">First Date 😳</div>
+      <div class="photo-frame">Ice Cream Runs 🍦</div>
+      <div class="photo-frame">Inside Jokes 🤫</div>
+      <div class="photo-frame">Random Adventures 🚗</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Us In The Future 🚀</h2>
+    <p>Imagine: coffee dates, road trips, laughing till our stomachs hurt, and maybe even embarrassing couple selfies 🥰</p>
+  </section>
+
+  <div class="interactive-heart">
+    <button id="heart-btn">❤️</button>
+    <div id="click-counter">Click me to see how much love I’ve got for you! Count: <span id="count">0</span></div>
+  </div>
+
+  <footer>
+    <p>Made with love (and maybe too much cheese) 💌</p>
+    <p>— Yours, hopefully 😉</p>
+  </footer>
+
+  <script>
+    const heartBtn = document.getElementById('heart-btn');
+    const countElement = document.getElementById('count');
+    const counterText = document.getElementById('click-counter');
+    let count = 0;
+
+    heartBtn.addEventListener('click', () => {
+      count++;
+      countElement.textContent = count;
+
+      const messages = [
+        "Click me to see how much love I’ve got for you!",
+        "A little crush growing here… 💕",
+        "Ok fine, I really like you 😳",
+        "This is turning into a full-on heart storm 🌪️❤️",
+        "You’ve unlocked: Unlimited Love Mode 💘"
+      ];
+
+      const index = Math.min(Math.floor(count / 5), messages.length - 1);
+      counterText.innerHTML = `${messages[index]} Count: <span id="count">${count}</span>`;
+    });
+
+    // Falling hearts & emojis
+    const emojis = ["❤️","💖","💕","💘","🥰","😘","🌸"];
+    function createFallingEmoji() {
+      const emoji = document.createElement("div");
+      emoji.classList.add("falling");
+      emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      emoji.style.left = Math.random() * 100 + "vw";
+      emoji.style.animationDuration = (3 + Math.random() * 3) + "s";
+      document.body.appendChild(emoji);
+
+      setTimeout(() => emoji.remove(), 6000);
+    }
+    setInterval(createFallingEmoji, 800);
+  </script>
+</body>
+</html>
