@@ -3,252 +3,953 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Keziah ❤️</title>
+  <title>After the Fire - Vincent</title>
   <style>
-    body {
+    /* Reset and base styles */
+    * {
       margin: 0;
-      font-family: "Comic Sans MS", cursive, sans-serif;
-      background: linear-gradient(135deg, #ffb6c1, #ffe4e1);
-      color: #4a2c2a;
-      text-align: center;
-      overflow-x: hidden;
+      padding: 0;
+      box-sizing: border-box;
     }
 
-    header {
-      padding: 40px 20px;
+    :root {
+      --transition-timing: 0.3s;
+      --primary-color: #dcdcdc;
+      --secondary-color: #aaa;
+      --accent-color: #ff6b6b;
+      --background-dark: #0f2027;
+      --background-medium: #203a43;
+      --background-light: #2c5364;
+      --card-bg: rgba(255, 255, 255, 0.08);
+      --card-border: rgba(255, 255, 255, 0.1);
+      --border-radius: 12px;
+      --box-shadow: 0 0 25px rgba(255,255,255,0.05);
+      --spacing-sm: 10px;
+      --spacing-md: 20px;
+      --spacing-lg: 30px;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: var(--spacing-md) 0;
+      font-family: "Georgia", serif;
+      background: linear-gradient(to bottom, var(--background-dark), var(--background-medium), var(--background-light));
+      color: var(--primary-color);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      text-align: center;
+      opacity: 0;
+      animation: fadeIn 4s ease forwards;
       position: relative;
-      z-index: 2;
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    /* Main container */
+    .main-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+      width: 100%;
+      padding: var(--spacing-md);
+    }
+
+    /* Poem container - centered vertically and horizontally */
+    .poem-container {
+      width: 100%;
+      max-width: 700px;
+      background: var(--card-bg);
+      border-radius: var(--border-radius);
+      padding: var(--spacing-lg) var(--spacing-md);
+      box-shadow: var(--box-shadow);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid var(--card-border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: auto;
     }
 
     h1 {
-      font-size: 2.5rem;
-      color: #ff3366;
-      text-shadow: 1px 1px 2px white;
-      margin-bottom: 10px;
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      color: var(--primary-color);
+      margin-bottom: var(--spacing-sm);
+      line-height: 1.3;
+      opacity: 0;
+      animation: titleReveal 2s ease 1s forwards;
+      text-align: center;
+      width: 100%;
     }
 
-    .subtitle {
-      font-size: 1.2rem;
-      color: #ff6699;
+    @keyframes titleReveal {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
-    section {
-      background: rgba(255,255,255,0.85);
-      margin: 20px auto;
-      padding: 20px;
-      border-radius: 15px;
-      max-width: 600px;
-      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-      position: relative;
-      z-index: 2;
+    .author {
+      font-size: clamp(0.85rem, 2.5vw, 1rem);
+      color: var(--secondary-color);
+      margin-bottom: var(--spacing-lg);
+      opacity: 0;
+      animation: subtitleReveal 2s ease 2s forwards;
+      text-align: center;
+      width: 100%;
     }
 
-    h2 {
-      font-size: 1.8rem;
-      color: #e75480;
-      margin-bottom: 10px;
+    @keyframes subtitleReveal {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
-    p {
-      font-size: 1rem;
-      margin-bottom: 15px;
-    }
-
-    .love-notes .note {
-      background: #fff5f8;
-      margin: 10px 0;
-      padding: 10px;
-      border-radius: 10px;
-      border-left: 5px solid #ff3366;
-      font-size: 1rem;
-    }
-
-    .photo-gallery {
+    .poem-text {
+      width: 100%;
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 15px;
-    }
-
-    .photo-frame {
-      width: 120px;
-      height: 120px;
-      border-radius: 10px;
-      overflow: hidden;
-      background: #ffc0cb;
-      display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      font-size: 0.9rem;
-      color: white;
-      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
     }
 
-    .interactive-heart {
-      margin: 20px 0;
+    .poem-line {
+      line-height: 1.7;
+      font-size: clamp(1rem, 2.5vw, 1.1rem);
+      color: var(--primary-color);
+      margin: 12px 0;
+      white-space: pre-line;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 1.5s ease;
+      width: 100%;
     }
 
-    #heart-btn {
-      font-size: 3rem;
-      background: none;
-      border: none;
-      cursor: pointer;
-      animation: bounce 1.5s infinite;
+    .poem-line.revealed {
+      opacity: 1;
+      transform: translateY(0);
     }
 
-    #click-counter {
-      margin-top: 10px;
-      font-size: 1rem;
-      color: #ff3366;
+    .poem-line.fading {
+      opacity: 0.7;
+    }
+
+    .poem-line.empty {
+      height: 1.7em;
+      margin: 0;
     }
 
     footer {
-      padding: 20px;
-      font-size: 0.9rem;
-      color: #8b3a3a;
-      position: relative;
-      z-index: 2;
+      margin-top: var(--spacing-lg);
+      font-size: clamp(0.8rem, 2vw, 0.9rem);
+      color: var(--secondary-color);
+      text-align: center;
+      opacity: 0;
+      animation: footerReveal 2s ease 15s forwards;
+      width: 100%;
     }
 
-    @keyframes bounce {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-8px); }
+    @keyframes footerReveal {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
     }
 
-    /* Falling hearts animation */
-    .falling {
+    /* Falling rain (white drops) */
+    .drop {
       position: fixed;
-      top: -50px;
-      font-size: 1.5rem;
-      pointer-events: none;
+      top: -20px;
+      width: 2px;
+      height: 15px;
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
       animation: fall linear forwards;
       z-index: 1;
     }
 
     @keyframes fall {
       to {
-        transform: translateY(110vh) rotate(360deg);
+        transform: translateY(120vh);
         opacity: 0;
       }
     }
 
-    /* Video styling */
-    .video-container {
-      position: relative;
-      width: 100%;
-      max-width: 600px;
-      margin: 0 auto;
-      overflow: hidden;
-      border-radius: 15px;
-      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-    }
-
-    .video-container iframe {
-      display: block;
+    /* Cracks animation */
+    .crack {
+      position: fixed;
       width: 100%;
       height: 100%;
-      aspect-ratio: 16 / 9;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 3;
     }
 
-    @media (max-width: 500px) {
-      h1 { font-size: 2rem; }
-      .photo-frame { width: 100px; height: 100px; }
+    .crack-line {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.1);
+      transform-origin: top left;
+      opacity: 0;
+    }
+
+    /* Fading embers */
+    .ember {
+      position: fixed;
+      width: 4px;
+      height: 4px;
+      background: var(--accent-color);
+      border-radius: 50%;
+      opacity: 0;
+      filter: blur(1px);
+      z-index: 1;
+    }
+
+    /* Soft ambient fade */
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(ellipse at bottom, rgba(255,255,255,0.05), rgba(0,0,0,0.3));
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Audio controls styling - consistent with poem container */
+    .audio-controls {
+      position: fixed;
+      bottom: var(--spacing-md);
+      right: var(--spacing-md);
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+      background: var(--card-bg);
+      padding: var(--spacing-sm) var(--spacing-md);
+      border-radius: 30px;
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      border: 1px solid var(--card-border);
+      box-shadow: var(--box-shadow);
+      opacity: 0;
+      animation: controlsReveal 1s ease 5s forwards;
+    }
+
+    @keyframes controlsReveal {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .play-button {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid var(--card-border);
+      color: var(--primary-color);
+      padding: 8px 15px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-family: "Georgia", serif;
+      font-size: 0.9rem;
+      transition: all var(--transition-timing) ease;
+      min-width: 100px;
+    }
+
+    .play-button:hover, .play-button:focus {
+      background: rgba(255, 255, 255, 0.2);
+      outline: 2px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .volume-container {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .volume-icon {
+      font-size: 1.2rem;
+      color: var(--primary-color);
+    }
+
+    .volume-control {
+      width: 80px;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 2px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .volume-level {
+      position: absolute;
+      height: 100%;
+      width: 70%;
+      background: rgba(255, 255, 255, 0.6);
+      border-radius: 2px;
+    }
+
+    /* Audio modal overlay - consistent styling */
+    .audio-init-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(15, 32, 39, 0.95);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 100;
+      color: var(--primary-color);
+      text-align: center;
+      padding: var(--spacing-md);
+    }
+
+    .audio-init-overlay-content {
+      background: var(--card-bg);
+      border-radius: var(--border-radius);
+      padding: var(--spacing-lg);
+      box-shadow: var(--box-shadow);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--card-border);
+      max-width: 600px;
+      width: 90%;
+    }
+
+    .audio-init-overlay h2 {
+      margin-bottom: var(--spacing-md);
+      font-weight: normal;
+      font-size: clamp(1.3rem, 4vw, 1.8rem);
+    }
+
+    .audio-init-overlay p {
+      text-align: center;
+      font-size: clamp(1rem, 3vw, 1.2rem);
+      margin: 0 auto var(--spacing-lg);
+      line-height: 1.6;
+    }
+
+    .init-button {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid var(--card-border);
+      color: var(--primary-color);
+      padding: 12px 25px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-family: "Georgia", serif;
+      font-size: 1rem;
+      transition: all var(--transition-timing) ease;
+      margin: var(--spacing-sm);
+    }
+
+    .init-button:hover, .init-button:focus {
+      background: rgba(255, 255, 255, 0.2);
+      outline: 2px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .button-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--spacing-sm);
+      margin-top: var(--spacing-md);
+    }
+
+    /* Heartbreak animation */
+    .heart-container {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 4;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .heart {
+      position: relative;
+      width: 100px;
+      height: 90px;
+      animation: heartbeat 1.2s infinite;
+    }
+
+    .heart:before,
+    .heart:after {
+      position: absolute;
+      content: "";
+      left: 50px;
+      top: 0;
+      width: 50px;
+      height: 80px;
+      background: var(--accent-color);
+      border-radius: 50px 50px 0 0;
+      transform: rotate(-45deg);
+      transform-origin: 0 100%;
+    }
+
+    .heart:after {
+      left: 0;
+      transform: rotate(45deg);
+      transform-origin: 100% 100%;
+    }
+
+    @keyframes heartbeat {
+      0% { transform: scale(1); }
+      5% { transform: scale(1.1); }
+      10% { transform: scale(1); }
+      15% { transform: scale(1.1); }
+      50% { transform: scale(1); }
+      100% { transform: scale(1); }
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      body {
+        padding: var(--spacing-sm) 0;
+      }
+      
+      .main-container {
+        padding: var(--spacing-sm);
+      }
+      
+      .poem-container {
+        padding: var(--spacing-md) var(--spacing-sm);
+      }
+      
+      .audio-controls {
+        bottom: var(--spacing-sm);
+        right: var(--spacing-sm);
+        left: var(--spacing-sm);
+        justify-content: center;
+      }
+      
+      .volume-container {
+        display: none;
+      }
+      
+      .button-group {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .audio-init-overlay-content {
+        padding: var(--spacing-md);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .poem-container {
+        padding: var(--spacing-sm) 10px;
+      }
+      
+      .poem-line {
+        line-height: 1.6;
+      }
+      
+      .audio-init-overlay {
+        padding: var(--spacing-sm);
+      }
+    }
+
+    /* Print styles */
+    @media print {
+      body {
+        background: white;
+        color: black;
+        padding: 0;
+      }
+      
+      .poem-container {
+        background: white;
+        box-shadow: none;
+        color: black;
+        margin: 0;
+        border: none;
+      }
+      
+      .audio-controls, .audio-init-overlay, .overlay, .drop, .crack, .ember, .heart-container {
+        display: none;
+      }
+      
+      .poem-line {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+
+    /* High contrast mode support */
+    @media (prefers-contrast: high) {
+      .poem-container, .audio-controls, .audio-init-overlay-content {
+        background: rgba(0, 0, 0, 0.8);
+        border: 1px solid white;
+      }
+      
+      .poem-line, h1 {
+        color: white;
+      }
+    }
+
+    /* Reduced motion support */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      
+      .drop, .ember {
+        animation: none;
+        opacity: 0;
+      }
+      
+      .poem-line {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
     }
   </style>
 </head>
 <body>
-  <header>
-    <h1>Hey Keziah 💖</h1>
-    <p class="subtitle">This is my super cheesy love page just for you 😍</p>
-  </header>
-
-  <section>
-    <h2>Why You’re Amazing 🌸</h2>
-    <div class="love-notes">
-      <div class="note">Your smile = instant happiness 🌞</div>
-      <div class="note">The way you laugh (seriously, I replay it in my head 😂)</div>
-      <div class="note">How you make normal days feel like little adventures 🌈</div>
-      <div class="note">And the fact that you’re just YOU 💕</div>
+  <div class="overlay"></div>
+  
+  <!-- Heartbreak animation -->
+  <div class="heart-container" id="heartContainer">
+    <div class="heart"></div>
+  </div>
+  
+  <!-- Cracks overlay -->
+  <div class="crack" id="crackOverlay"></div>
+  
+  <div class="main-container">
+    <div class="poem-container">
+      <h1>After the Fire</h1>
+      <div class="author">by Vincent</div>
+      <div class="poem-text" id="poemText">
+        <div class="poem-line" id="line1">I thought love was something we could build,</div>
+        <div class="poem-line" id="line2">brick by brick, word by word.</div>
+        <div class="poem-line" id="line3">But you were already halfway gone,</div>
+        <div class="poem-line" id="line4">your heart leaning toward someone else.</div>
+        <div class="poem-line empty" id="line5" aria-hidden="true"></div>
+        <div class="poem-line" id="line6">I kept waiting for your eyes to find me again,</div>
+        <div class="poem-line" id="line7">but they learned another face,</div>
+        <div class="poem-line" id="line8">another voice,</div>
+        <div class="poem-line" id="line9">another world where I did not belong.</div>
+        <div class="poem-line empty" id="line10" aria-hidden="true"></div>
+        <div class="poem-line" id="line11">There's a kind of silence that burns</div>
+        <div class="poem-line" id="line12">the one that follows truth.</div>
+        <div class="poem-line" id="line13">I held it until it stopped hurting,</div>
+        <div class="poem-line" id="line14">or maybe I just got used to the ache.</div>
+        <div class="poem-line empty" id="line15" aria-hidden="true"></div>
+        <div class="poem-line" id="line16">I don't hate you.</div>
+        <div class="poem-line" id="line17">I just wish I'd known when to stop hoping.</div>
+        <div class="poem-line" id="line18">Now, I'm learning that sometimes love</div>
+        <div class="poem-line" id="line19">is just one person staying longer than they should.</div>
+        <div class="poem-line empty" id="line20" aria-hidden="true"></div>
+        <div class="poem-line" id="line21">And even that</div>
+        <div class="poem-line" id="line22">is a kind of grace.</div>
+      </div>
+      <footer>Quiet acceptance, after the fire.</footer>
     </div>
-  </section>
-
-  <section>
-    <h2>Future Memes—I Mean Memories 📸</h2>
-    <p>These are placeholders until we make more actual ones together…</p>
-    <div class="photo-gallery">
-      <div class="photo-frame">First Date 😳</div>
-      <div class="photo-frame">Ice Cream Runs 🍦</div>
-      <div class="photo-frame">Inside Jokes 🤫</div>
-      <div class="photo-frame">Random Adventures 🚗</div>
-    </div>
-  </section>
-
-  <section>
-    <h2>Us In The Future 🚀</h2>
-    <p>Imagine: coffee dates, road trips, laughing till our stomachs hurt, and maybe even embarrassing couple selfies 🥰</p>
-  </section>
-
-  <!-- 🎶 Lovely Song Section -->
-  <section>
-    <h2>One Song That Says It All 🎶</h2>
-    <div class="video-container">
-      <iframe 
-        src="music/major.mp4" 
-        title="Major – Why I Love You" 
-        frameborder="0" 
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-        allowfullscreen>
-      </iframe>
-    </div>
-    <p>Whenever I hear this, I think of you 💕</p>
-  </section>
-
-  <div class="interactive-heart">
-    <button id="heart-btn">❤️</button>
-    <div id="click-counter">Click me to see how much love I’ve got for you! Count: <span id="count">0</span></div>
   </div>
 
-  <footer>
-    <p>Made with love (and maybe too much cheese) 💌</p>
-    <p>— Yours, hopefully 😉</p>
-  </footer>
+  <div class="audio-controls">
+    <button class="play-button" id="playButton" aria-label="Play or Pause Background Music" tabindex="0">
+      Play Music
+    </button>
+    <div class="volume-container">
+      <span class="volume-icon" aria-hidden="true">♪</span>
+      <div class="volume-control" id="volumeControl" role="slider" aria-label="Volume Control" 
+           aria-valuemin="0" aria-valuemax="100" aria-valuenow="70" tabindex="0">
+        <div class="volume-level" id="volumeLevel"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Audio modal overlay -->
+  <div class="audio-init-overlay" id="audioInitOverlay" role="dialog" aria-labelledby="audioModalTitle" aria-modal="true">
+    <div class="audio-init-overlay-content">
+      <h2 id="audioModalTitle">For the full experience, this page includes ambient music</h2>
+      <p>You can enable audio playback to enhance the emotional tone of the poem, or continue without it.</p>
+      <div class="button-group">
+        <button class="init-button" id="initButton">Enable Audio</button>
+        <button class="init-button" id="skipButton">Continue without audio</button>
+      </div>
+    </div>
+  </div>
+
+  <audio id="backgroundMusic" loop preload="metadata">
+    <source src="music/quiet-instrumental.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
 
   <script>
-    const heartBtn = document.getElementById('heart-btn');
-    const countElement = document.getElementById('count');
-    const counterText = document.getElementById('click-counter');
-    let count = 0;
-
-    heartBtn.addEventListener('click', () => {
-      count++;
-      countElement.textContent = count;
-
-      const messages = [
-        "Click me to see how much love I’ve got for you!",
-        "A little crush growing here… 💕",
-        "Ok fine, I really like you 😳",
-        "This is turning into a full-on heart storm 🌪️❤️",
-        "You’ve unlocked: Unlimited Love Mode 💘"
-      ];
-
-      const index = Math.min(Math.floor(count / 5), messages.length - 1);
-      counterText.innerHTML = `${messages[index]} Count: <span id="count">${count}</span>`;
-    });
-
-    // Falling hearts & emojis
-    const emojis = ["❤️","💖","💕","💘","🥰","😘","🌸"];
-    function createFallingEmoji() {
-      const emoji = document.createElement("div");
-      emoji.classList.add("falling");
-      emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
-      emoji.style.left = Math.random() * 100 + "vw";
-      emoji.style.animationDuration = (3 + Math.random() * 3) + "s";
-      document.body.appendChild(emoji);
-
-      setTimeout(() => emoji.remove(), 6000);
+    // DOM elements
+    const audioInitOverlay = document.getElementById('audioInitOverlay');
+    const initButton = document.getElementById('initButton');
+    const skipButton = document.getElementById('skipButton');
+    const playButton = document.getElementById('playButton');
+    const backgroundMusic = document.getElementById('backgroundMusic');
+    const volumeControl = document.getElementById('volumeControl');
+    const volumeLevel = document.getElementById('volumeLevel');
+    const poemLines = document.querySelectorAll('.poem-line:not(.empty)');
+    const heartContainer = document.getElementById('heartContainer');
+    const crackOverlay = document.getElementById('crackOverlay');
+    
+    // Animation intervals for cleanup
+    let rainInterval;
+    let emberIntervals = [];
+    
+    // Set initial volume
+    backgroundMusic.volume = 0.7;
+    volumeLevel.style.width = '70%';
+    
+    // Poem reveal timing
+    const lineTiming = [
+      3000,  // Line 1
+      4500,  // Line 2
+      6000,  // Line 3
+      7500,  // Line 4
+      9500,  // Line 6
+      11000, // Line 7
+      12500, // Line 8
+      14000, // Line 9
+      16000, // Line 11
+      17500, // Line 12
+      19000, // Line 13
+      20500, // Line 14
+      22500, // Line 16
+      24000, // Line 17
+      25500, // Line 18
+      27000, // Line 19
+      29000, // Line 21
+      30500  // Line 22
+    ];
+    
+    // Emotional trigger points for additional animations
+    const emotionalTriggers = [
+      { line: 4, type: 'crack' },    // "your heart leaning toward someone else"
+      { line: 9, type: 'heartbreak' }, // "another world where I did not belong"
+      { line: 14, type: 'ember' },   // "or maybe I just got used to the ache"
+      { line: 19, type: 'crack' }    // "is just one person staying longer than they should"
+    ];
+    
+    // Initialize poem reveal
+    function initPoemReveal() {
+      poemLines.forEach((line, index) => {
+        setTimeout(() => {
+          line.classList.add('revealed');
+          
+          // Check for emotional triggers
+          emotionalTriggers.forEach(trigger => {
+            if (trigger.line === index + 1) {
+              triggerAnimation(trigger.type);
+            }
+          });
+          
+          // Add fading effect to previous lines for emotional pacing
+          if (index > 0) {
+            poemLines[index - 1].classList.add('fading');
+          }
+        }, lineTiming[index]);
+      });
     }
-    setInterval(createFallingEmoji, 800);
+    
+    // Trigger emotional animations
+    function triggerAnimation(type) {
+      switch(type) {
+        case 'crack':
+          createCrack();
+          break;
+        case 'heartbreak':
+          showHeartbreak();
+          break;
+        case 'ember':
+          createEmbers(15);
+          break;
+      }
+    }
+    
+    // Create crack animation
+    function createCrack() {
+      const crack = document.createElement('div');
+      crack.classList.add('crack-line');
+      
+      // Random position and angle
+      const startX = Math.random() * 100;
+      const startY = Math.random() * 100;
+      const length = 20 + Math.random() * 30;
+      const angle = Math.random() * 360;
+      
+      crack.style.left = `${startX}%`;
+      crack.style.top = `${startY}%`;
+      crack.style.width = `${length}px`;
+      crack.style.height = '1px';
+      crack.style.transform = `rotate(${angle}deg)`;
+      
+      crackOverlay.appendChild(crack);
+      
+      // Animate crack appearance
+      setTimeout(() => {
+        crack.style.opacity = '0.7';
+        crack.style.transition = 'opacity 1.5s ease';
+      }, 100);
+      
+      // Remove crack after a while
+      setTimeout(() => {
+        crack.style.opacity = '0';
+        setTimeout(() => {
+          if (crack.parentNode) {
+            crack.parentNode.removeChild(crack);
+          }
+        }, 1500);
+      }, 3000);
+    }
+    
+    // Show heartbreak animation
+    function showHeartbreak() {
+      heartContainer.style.opacity = '1';
+      heartContainer.style.transition = 'opacity 1s ease';
+      
+      // Hide heart after animation
+      setTimeout(() => {
+        heartContainer.style.opacity = '0';
+      }, 3000);
+    }
+    
+    // Create embers animation
+    function createEmbers(count) {
+      for (let i = 0; i < count; i++) {
+        const emberTimeout = setTimeout(() => {
+          const ember = document.createElement('div');
+          ember.classList.add('ember');
+          
+          // Random position
+          ember.style.left = `${Math.random() * 100}vw`;
+          ember.style.top = `${Math.random() * 100}vh`;
+          
+          document.body.appendChild(ember);
+          
+          // Animate ember
+          ember.style.opacity = '0.8';
+          ember.style.transition = 'all 3s ease';
+          ember.style.transform = `translate(${Math.random() * 100 - 50}px, ${Math.random() * 100 - 50}px) scale(0)`;
+          
+          // Remove ember after animation
+          setTimeout(() => {
+            if (ember.parentNode) {
+              ember.parentNode.removeChild(ember);
+            }
+          }, 3000);
+        }, i * 200);
+        
+        emberIntervals.push(emberTimeout);
+      }
+    }
+    
+    // Initialize page
+    function initializePage() {
+      // Start poem reveal
+      setTimeout(initPoemReveal, 3500);
+      
+      // Start rain animation
+      startRain();
+      
+      // Focus on the modal for accessibility
+      initButton.focus();
+    }
+    
+    // Check if audio is already allowed (for returning visitors)
+    window.addEventListener('load', function() {
+      const audioPermission = localStorage.getItem('audioEnabled');
+      if (audioPermission === 'true') {
+        // User previously enabled audio, try to play automatically
+        attemptAutoplay();
+      }
+      
+      // Initialize the page
+      initializePage();
+    });
+    
+    // Initialize audio on user interaction
+    initButton.addEventListener('click', enableAudio);
+    
+    // Skip audio option
+    skipButton.addEventListener('click', () => {
+      audioInitOverlay.style.display = 'none';
+      // Focus on the poem for accessibility
+      document.getElementById('line1').focus();
+    });
+    
+    function enableAudio() {
+      // Store preference
+      localStorage.setItem('audioEnabled', 'true');
+      
+      // Try to play audio
+      attemptAutoplay();
+    }
+    
+    function attemptAutoplay() {
+      backgroundMusic.play().then(() => {
+        // Success - hide overlay and show controls
+        audioInitOverlay.style.display = 'none';
+        playButton.textContent = 'Pause Music';
+        playButton.setAttribute('aria-label', 'Pause Background Music');
+        // Focus on the poem for accessibility
+        document.getElementById('line1').focus();
+      }).catch(error => {
+        console.error('Audio playback failed:', error);
+        // If autoplay fails, still hide overlay but show error state
+        audioInitOverlay.style.display = 'none';
+        playButton.textContent = 'Play Music';
+      });
+    }
+    
+    // Play/pause toggle
+    playButton.addEventListener('click', togglePlayPause);
+    
+    // Keyboard support for play button
+    playButton.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        togglePlayPause();
+      }
+    });
+    
+    function togglePlayPause() {
+      if (backgroundMusic.paused) {
+        backgroundMusic.play().then(() => {
+          playButton.textContent = 'Pause Music';
+          playButton.setAttribute('aria-label', 'Pause Background Music');
+        }).catch(error => {
+          console.error('Play failed:', error);
+          playButton.textContent = 'Play Failed';
+        });
+      } else {
+        backgroundMusic.pause();
+        playButton.textContent = 'Play Music';
+        playButton.setAttribute('aria-label', 'Play Background Music');
+      }
+    }
+    
+    // Volume control
+    volumeControl.addEventListener('click', updateVolume);
+    
+    // Keyboard support for volume control
+    volumeControl.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
+        e.preventDefault();
+        backgroundMusic.volume = Math.max(0, backgroundMusic.volume - 0.1);
+        updateVolumeDisplay();
+      } else if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        backgroundMusic.volume = Math.min(1, backgroundMusic.volume + 0.1);
+        updateVolumeDisplay();
+      }
+    });
+    
+    // Touch support for volume on mobile
+    volumeControl.addEventListener('touchstart', handleVolumeTouch);
+    volumeControl.addEventListener('touchmove', handleVolumeTouch);
+    volumeControl.addEventListener('touchend', handleVolumeTouch);
+    
+    function handleVolumeTouch(e) {
+      e.preventDefault();
+      const rect = volumeControl.getBoundingClientRect();
+      const touchX = e.touches[0].clientX - rect.left;
+      const volume = Math.min(1, Math.max(0, touchX / rect.width));
+      
+      backgroundMusic.volume = volume;
+      updateVolumeDisplay();
+    }
+    
+    function updateVolume(e) {
+      const rect = volumeControl.getBoundingClientRect();
+      const clickX = e.clientX - rect.left;
+      const volume = Math.min(1, Math.max(0, clickX / rect.width));
+      
+      backgroundMusic.volume = volume;
+      updateVolumeDisplay();
+    }
+    
+    function updateVolumeDisplay() {
+      const volume = backgroundMusic.volume;
+      volumeLevel.style.width = `${volume * 100}%`;
+      volumeControl.setAttribute('aria-valuenow', Math.round(volume * 100));
+    }
+    
+    // Create gentle falling rain
+    function createDrop() {
+      const drop = document.createElement("div");
+      drop.classList.add("drop");
+      drop.style.left = Math.random() * 100 + "vw";
+      drop.style.animationDuration = (5 + Math.random() * 4) + "s";
+      document.body.appendChild(drop);
+      setTimeout(() => {
+        if (drop.parentNode) {
+          drop.parentNode.removeChild(drop);
+        }
+      }, 9000);
+    }
+    
+    // Adjust rain density based on screen size
+    function startRain() {
+      const density = window.innerWidth < 768 ? 400 : 250;
+      rainInterval = setInterval(createDrop, density);
+    }
+    
+    // Handle audio errors
+    backgroundMusic.addEventListener('error', (e) => {
+      console.error('Audio error:', e);
+      playButton.textContent = 'Audio Error';
+      playButton.disabled = true;
+      playButton.setAttribute('aria-label', 'Audio Error - Music Unavailable');
+    });
+    
+    // Clean up intervals when page unloads
+    window.addEventListener('beforeunload', () => {
+      clearInterval(rainInterval);
+      emberIntervals.forEach(interval => clearTimeout(interval));
+    });
+    
+    // Handle page visibility changes (pause audio when tab is hidden)
+    document.addEventListener('visibilitychange', function() {
+      if (document.hidden && !backgroundMusic.paused) {
+        backgroundMusic.pause();
+        playButton.textContent = 'Play Music';
+        playButton.setAttribute('aria-label', 'Play Background Music');
+      }
+    });
   </script>
 </body>
 </html>
